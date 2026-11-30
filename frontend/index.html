@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>QuantumKey Security</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         VIDEO BACKGROUND
+    ========================================== -->
+
+    <video
+        autoplay
+        muted
+        loop
+        playsinline
+        id="backgroundVideo">
+
+        <source
+            src="background.mp4"
+            type="video/mp4">
+
+        Your browser does not support the video tag.
+
+    </video>
+
+
+    <!-- DARK OVERLAY -->
+
+    <div class="background-overlay"></div>
+
+
+    <!-- =========================================
+         WEBSITE CONTENT
+    ========================================== -->
+
+    <div class="website-content">
+
+
+        <!-- HEADER -->
+
+        <header>
+
+            <div class="logo">
+                🔐 QuantumKey
+            </div>
+
+            <p>
+                Cybersecurity and Quantum Safe Infrastructure
+            </p>
+
+        </header>
+
+
+        <!-- =========================================
+             MAIN CONTENT
+        ========================================== -->
+
+        <main>
+
+
+            <!-- HERO SECTION -->
+
+            <section class="hero">
+
+                <h1>
+                             Random Key
+                    <span>Security Platform</span>
+                </h1>
+
+                <p>
+                    Generate cryptographic keys,
+                    analyze randomness and demonstrate
+                    secure communication.
+                </p>
+
+            </section>
+
+
+            <!-- =========================================
+                 SOURCE SECTION
+            ========================================== -->
+
+            <section class="card">
+
+                <h2>
+                    1. Select Randomness Source
+                </h2>
+
+
+                <div class="source-container">
+
+
+                    <!-- CLASSICAL -->
+
+                    <button
+                        class="source active"
+                        type="button">
+
+                        <span class="source-icon">
+                            💻
+                        </span>
+
+
+                        <div>
+
+                            <h3>
+                                Classical
+                            </h3>
+
+                            <p>
+                                Secure OS randomness
+                            </p>
+
+                        </div>
+
+                    </button>
+
+
+                    <!-- QUANTUM -->
+
+                    <button
+                        class="source"
+                        type="button">
+
+                        <span class="source-icon">
+                            ⚛️
+                        </span>
+
+
+                        <div>
+
+                            <h3>
+                                Quantum
+                            </h3>
+
+                            <p>
+                                Quantum measurement randomness
+                            </p>
+
+                        </div>
+
+                    </button>
+
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                 KEY GENERATION
+            ========================================== -->
+
+            <section class="card">
+
+
+                <h2>
+                    2. Generate Cryptographic Key
+                </h2>
+
+
+                <div class="key-controls">
+
+
+                    <label for="keyLength">
+                        Key Length
+                    </label>
+
+
+                    <select id="keyLength">
+
+
+                        <option value="128">
+                            128-bit AES Key
+                        </option>
+
+
+                        <option value="192">
+                            192-bit AES Key
+                        </option>
+
+
+                        <option
+                            value="256"
+                            selected>
+
+                            256-bit AES Key
+
+                        </option>
+
+
+                    </select>
+
+
+                    <button
+                        id="generateButton"
+                        type="button">
+
+                        Generate Secure Key
+
+                    </button>
+
+
+                </div>
+
+
+                <!-- GENERATED KEY -->
+
+                <div class="result-box">
+
+
+                    <h3>
+                        Generated Key
+                    </h3>
+
+
+                    <div
+                        id="generatedKey"
+                        class="key-output">
+
+                        Click "Generate Secure Key"
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+            <!-- =========================================
+                 RANDOMNESS BITS
+            ========================================== -->
+
+            <section class="card">
+
+
+                <h2>
+                    3. Generated Random Bits
+                </h2>
+
+
+                <p class="description">
+
+                    Random bits used for analysis.
+
+                </p>
+
+
+                <div
+                    id="randomBits"
+                    class="bits-output">
+
+                    No bits generated yet.
+
+                </div>
+
+
+            </section>
+
+
+            <!-- =========================================
+                 RANDOMNESS ANALYSIS
+            ========================================== -->
+
+            <section class="card">
+
+
+                <h2>
+                    4. Randomness Analysis
+                </h2>
+
+
+                <div class="analysis-grid">
+
+
+                    <!-- ENTROPY -->
+
+                    <div class="analysis-card">
+
+                        <h3>
+                            Entropy
+                        </h3>
+
+
+                        <div
+                            class="metric"
+                            id="entropyValue">
+
+                            -
+
+                        </div>
+
+
+                        <p>
+                            Maximum binary entropy: 1.0
+                        </p>
+
+                    </div>
+
+
+                    <!-- ZEROS -->
+
+                    <div class="analysis-card">
+
+                        <h3>
+                            Zeros
+                        </h3>
+
+
+                        <div
+                            class="metric"
+                            id="zerosValue">
+
+                            -
+
+                        </div>
+
+
+                        <p>
+                            Number of 0 bits
+                        </p>
+
+                    </div>
+
+
+                    <!-- ONES -->
+
+                    <div class="analysis-card">
+
+                        <h3>
+                            Ones
+                        </h3>
+
+
+                        <div
+                            class="metric"
+                            id="onesValue">
+
+                            -
+
+                        </div>
+
+
+                        <p>
+                            Number of 1 bits
+                        </p>
+
+                    </div>
+
+
+                    <!-- RUNS -->
+
+                    <div class="analysis-card">
+
+                        <h3>
+                            Runs
+                        </h3>
+
+
+                        <div
+                            class="metric"
+                            id="runsValue">
+
+                            -
+
+                        </div>
+
+
+                        <p>
+                            Consecutive bit patterns
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+            <!-- =========================================
+                 SYSTEM STATUS
+            ========================================== -->
+
+            <section class="card status-card">
+
+
+                <h2>
+                    System Status
+                </h2>
+
+
+                <!-- BACKEND STATUS -->
+
+                <div class="status-row">
+
+
+                    <span>
+                        Backend
+                    </span>
+
+
+                    <span
+                        id="backendStatus"
+                        class="status offline">
+
+                        Checking...
+
+                    </span>
+
+
+                </div>
+
+
+                <!-- RANDOMNESS SOURCE -->
+
+                <div class="status-row">
+
+
+                    <span>
+                        Randomness Source
+                    </span>
+
+
+                    <span id="sourceStatus">
+
+                        Classical
+
+                    </span>
+
+
+                </div>
+
+
+                <!-- SECURITY ALGORITHM -->
+
+                <div class="status-row">
+
+
+                    <span>
+                        Security Algorithm
+                    </span>
+
+
+                    <span>
+
+                        AES-256-GCM
+
+                    </span>
+
+
+                </div>
+
+
+            </section>
+
+
+        </main>
+
+
+        <!-- =========================================
+             FOOTER
+        ========================================== -->
+
+        <footer>
+
+            Random Key Security Prototype
+
+        </footer>
+
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>
